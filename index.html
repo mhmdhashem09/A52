@@ -1,0 +1,712 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPACE JAM — Tune Squad HQ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --orange:#ff8b24;
+  --blue:#35d9ff;
+  --purple:#a45bff;
+  --navy:#080b20;
+  --panel:#111832;
+  --white:#f5f3ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);color:var(--white);
+  font-family:'Space Mono',monospace;
+  overflow-x:hidden;
+}
+button,a{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+
+header{
+  height:75px;padding:0 5%;display:flex;align-items:center;
+  justify-content:space-between;background:#080b20;
+  border-bottom:1px solid #303752;position:sticky;top:0;z-index:50;
+}
+.brand{
+  font:900 30px 'Barlow Condensed';font-style:italic;
+  letter-spacing:-1px;color:white;
+}
+.brand span{color:var(--orange)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{
+  font-size:10px;letter-spacing:1px;color:#c2c7d9;
+  text-transform:uppercase;transition:.2s
+}
+nav a:hover{color:var(--orange)}
+.nav-button{
+  padding:10px 15px;border:1px solid var(--orange);
+  color:var(--orange);background:transparent;font-size:10px;
+}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+
+.hero{
+  min-height:690px;position:relative;overflow:hidden;
+  display:flex;align-items:center;padding:80px 8%;
+  background:
+  radial-gradient(ellipse at 75% 48%,#44216d 0%,transparent 42%),
+  radial-gradient(ellipse at 20% 100%,#123b65 0%,transparent 50%),
+  #090d25;
+}
+.hero:before{
+  content:"";position:absolute;inset:0;opacity:.25;
+  background-image:radial-gradient(white 1px,transparent 1px);
+  background-size:38px 38px;
+}
+.hero-content{z-index:2;max-width:650px}
+.kicker{color:var(--blue);font-size:10px;letter-spacing:4px;margin-bottom:20px}
+h1{
+  font:900 clamp(90px,15vw,180px)/.75 'Barlow Condensed';
+  font-style:italic;letter-spacing:-5px;
+  text-shadow:7px 8px #13132c;
+}
+h1 span{display:block;color:var(--orange)}
+.hero-desc{font-size:12px;color:#b4bdd3;line-height:2;margin:30px 0;max-width:390px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  border:1px solid #64718e;padding:14px 19px;
+  background:transparent;color:white;font-size:10px;
+  text-transform:uppercase;letter-spacing:1px;
+  transition:.25s;
+}
+.btn.primary{background:var(--orange);color:#17101b;border-color:var(--orange);font-weight:bold}
+.btn:hover{transform:translateY(-3px);border-color:var(--blue)}
+.hero-art{
+  position:absolute;width:47vw;max-width:590px;aspect-ratio:1;
+  right:3%;top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;
+}
+.halo{
+  position:absolute;width:90%;height:90%;border:1px solid #6740a6;
+  border-radius:50%;box-shadow:0 0 80px #6b35b355;
+}
+.halo:before,.halo:after{
+  content:"";position:absolute;inset:12%;border:1px solid #35d9ff55;
+  border-radius:50%;transform:rotate(45deg) scaleX(1.8);
+}
+.halo:after{transform:rotate(-45deg) scaleX(1.8)}
+.ball{
+  width:43%;aspect-ratio:1;border-radius:50%;
+  position:relative;overflow:hidden;
+  background:radial-gradient(circle at 30% 25%,#ffc77d,#ff8b24 50%,#a6380b);
+  border:3px solid #6e3018;
+  box-shadow:0 0 80px #ff8b2466,inset -15px -20px 25px #63200088;
+  animation:ballfloat 5s ease-in-out infinite;
+}
+.ball:before{
+  content:"";position:absolute;left:38%;top:-10%;height:120%;width:25%;
+  border:5px solid #783618;border-radius:50%;
+}
+.ball:after{
+  content:"";position:absolute;left:-10%;top:42%;width:120%;height:15%;
+  border-top:5px solid #783618;border-bottom:5px solid #783618;
+}
+@keyframes ballfloat{50%{transform:translateY(-20px) rotate(8deg)}}
+.hero-tag{
+  position:absolute;right:9%;bottom:40px;font-size:9px;
+  letter-spacing:2px;color:#818ba8;
+}
+
+/* Main navigation panels */
+.section{padding:85px 8%;border-top:1px solid #28304b}
+.section-title{
+  font:900 clamp(45px,7vw,75px)/.9 'Barlow Condensed';
+  text-transform:uppercase;font-style:italic;
+}
+.label{font-size:10px;letter-spacing:3px;color:var(--blue);margin-bottom:16px}
+.section-intro{color:#aab3ca;font-size:11px;line-height:2;max-width:500px;margin-top:17px}
+
+.hub{background:#0d122b}
+.hub-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-top:40px;
+}
+.hub-card{
+  min-height:170px;border:1px solid #34405d;
+  background:linear-gradient(140deg,#192344,#10152c);
+  padding:23px;position:relative;overflow:hidden;
+  text-align:left;color:white;transition:.3s;
+}
+.hub-card:hover{
+  border-color:var(--orange);transform:translateY(-5px);
+  background:linear-gradient(140deg,#28365c,#151832);
+}
+.hub-number{font-size:10px;color:var(--orange)}
+.hub-card h3{font:800 30px 'Barlow Condensed';margin-top:25px}
+.hub-card p{font-size:9px;color:#a8b1ca;margin-top:5px}
+.hub-card:after{
+  content:attr(data-symbol);position:absolute;right:15px;top:10px;
+  font:900 60px 'Barlow Condensed';color:#ffffff0b;
+}
+
+/* Character profiles */
+.characters{background:#090d23}
+.character-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:38px}
+.char{
+  border:1px solid #303a5a;background:#141c38;
+  min-height:285px;position:relative;overflow:hidden;
+  cursor:pointer;transition:.3s;text-align:left;color:white;
+  padding:0;
+}
+.char:hover{transform:translateY(-7px);border-color:var(--blue)}
+.char-art{
+  height:200px;display:grid;place-items:center;
+  position:relative;overflow:hidden;
+}
+.char-art:before{
+  content:"";position:absolute;width:145px;height:145px;
+  border-radius:50%;background:#ffffff0c;
+}
+.char-art strong{
+  position:relative;z-index:2;font:900 100px 'Barlow Condensed';
+  font-style:italic;text-shadow:4px 5px #0008;
+}
+.char:nth-child(1) .char-art{background:linear-gradient(140deg,#235c86,#131a38)}
+.char:nth-child(2) .char-art{background:linear-gradient(140deg,#733d86,#18142e)}
+.char:nth-child(3) .char-art{background:linear-gradient(140deg,#9a632d,#252039)}
+.char:nth-child(4) .char-art{background:linear-gradient(140deg,#24777d,#131b38)}
+.char-info{padding:15px}
+.char-info h3{font:800 24px 'Barlow Condensed'}
+.char-info p{font-size:9px;color:var(--blue);margin-top:5px}
+.char-info small{display:block;color:#aab3ca;font-size:9px;margin-top:12px}
+
+/* Interactive character dossier */
+.dossier{
+  display:none;margin-top:18px;padding:25px;
+  background:#151d39;border:1px solid var(--orange);
+}
+.dossier.open{display:block}
+.dossier h3{font:900 35px 'Barlow Condensed';color:var(--orange)}
+.dossier p{font-size:11px;line-height:2;color:#b8c2da;margin-top:10px}
+.dossier button{margin-top:15px}
+
+/* Basketball game */
+.game{background:linear-gradient(120deg,#15122d,#0b1630)}
+.game-area{
+  margin-top:35px;display:grid;grid-template-columns:1.2fr .8fr;
+  border:1px solid #34415e;min-height:330px;
+}
+.court{
+  background:
+    radial-gradient(ellipse at center,#a64d1d,#542b20 70%,#241c28);
+  position:relative;display:grid;place-items:center;
+  overflow:hidden;min-height:300px;
+}
+.court:before{
+  content:"";position:absolute;inset:15px;
+  border:2px solid #ffffff55;border-radius:50%;
+}
+.hoop{
+  position:absolute;top:55px;left:50%;transform:translateX(-50%);
+  width:90px;height:65px;border:5px solid white;
+  border-bottom:0;border-radius:50% 50% 0 0;
+}
+.hoop:after{
+  content:"";position:absolute;top:55px;left:25px;
+  width:30px;height:55px;border:2px dashed white;
+}
+.shoot-ball{
+  width:45px;height:45px;border-radius:50%;position:absolute;
+  bottom:35px;left:50%;transform:translateX(-50%);
+  background:radial-gradient(circle at 30% 25%,#ffca81,#ff811a 65%,#9e360b);
+  border:3px solid #693018;transition:bottom .5s ease, left .5s ease;
+}
+.shoot-ball:before{
+  content:"";position:absolute;left:45%;height:100%;
+  border-left:2px solid #693018;transform:rotate(35deg);
+}
+.game-info{padding:30px;background:#10172e}
+.game-info h3{font:900 38px 'Barlow Condensed'}
+.game-info p{font-size:10px;line-height:2;color:#aab3ca;margin:15px 0}
+.score{font:900 50px 'Barlow Condensed';color:var(--orange)}
+.game-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.game-message{font-size:10px;color:var(--blue);margin-top:15px;min-height:20px}
+
+/* Explore the planet */
+.planet{
+  background:radial-gradient(ellipse at 50% 60%,#35205c,#0a1027 70%);
+}
+.planet-map{
+  min-height:380px;margin-top:35px;position:relative;
+  border:1px solid #51447b;overflow:hidden;
+  background:
+  radial-gradient(ellipse at 50% 50%,#293e66,#141936 60%,#080d23);
+}
+.planet-core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#8e68d2,#423277 55%,#171b42);
+  box-shadow:0 0 75px #8052e088;
+}
+.planet-core:before{
+  content:"";position:absolute;inset:40% -25%;
+  border:3px solid #a2d9ef88;border-radius:50%;transform:rotate(-20deg);
+}
+.location{
+  position:absolute;padding:12px 16px;background:#111a36;
+  color:white;border:1px solid #6477a2;font-size:10px;
+  transition:.25s;
+}
+.location:hover{background:var(--orange);color:#111;border-color:var(--orange)}
+.location.one{left:12%;top:20%}
+.location.two{right:12%;top:23%}
+.location.three{left:14%;bottom:17%}
+.location.four{right:14%;bottom:18%}
+.location-info{
+  min-height:50px;padding:15px;background:#10172e;
+  color:#b9c4dd;font-size:10px;line-height:1.8;
+}
+
+/* Gallery */
+.gallery{background:#0d122b}
+.gallery-grid{
+  display:grid;grid-template-columns:1.3fr 1fr 1fr;
+  grid-template-rows:170px 170px;gap:10px;margin-top:35px;
+}
+.gallery-item{
+  display:grid;place-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#354e78,#17142f);
+  border:1px solid #53607c;cursor:pointer;transition:.3s;
+}
+.gallery-item:hover{filter:brightness(1.3)}
+.gallery-item:first-child{grid-row:span 2;background:linear-gradient(150deg,#643f86,#172a50)}
+.gallery-item:nth-child(2){background:linear-gradient(140deg,#9a4e24,#281b35)}
+.gallery-item:nth-child(3){background:linear-gradient(140deg,#1b7382,#15213c)}
+.gallery-item:nth-child(4){background:linear-gradient(140deg,#483a83,#101b3c)}
+.gallery-item:nth-child(5){background:linear-gradient(140deg,#8d682e,#241a36)}
+.gallery-item span{
+  font:900 32px 'Barlow Condensed';text-transform:uppercase;
+  text-shadow:0 3px 12px #000;position:relative;z-index:2;
+}
+.gallery-item small{
+  position:absolute;bottom:12px;left:12px;font-size:8px;
+  letter-spacing:2px;color:#fff;
+}
+
+/* Secret zone */
+.secrets{
+  background:#080b1d;text-align:center;
+  padding:80px 8%;
+}
+.secret-box{
+  border:1px dashed #69708d;max-width:650px;
+  padding:40px 20px;margin:30px auto 0;
+  background:#10152a;
+}
+.secret-box h3{font:900 40px 'Barlow Condensed'}
+.secret-box p{font-size:10px;color:#aab3ca;margin:12px}
+.secret-box button{margin-top:12px}
+.secret-result{color:var(--orange);font-size:12px;margin-top:20px;min-height:20px}
+
+/* Footer */
+footer{
+  border-top:1px solid #303752;padding:35px 8%;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  color:#8792ac;font-size:9px;
+}
+footer strong{font:900 24px 'Barlow Condensed';color:white}
+footer strong span{color:var(--orange)}
+
+/* Modal */
+.modal{
+  position:fixed;inset:0;background:#030510eF;z-index:100;
+  display:none;place-items:center;padding:20px;
+}
+.modal.show{display:grid}
+.modal-box{
+  width:min(500px,100%);padding:35px;
+  background:#151d39;border:1px solid var(--orange);
+  position:relative;text-align:center;
+}
+.modal-box h2{font:900 45px 'Barlow Condensed'}
+.modal-box p{font-size:11px;line-height:2;color:#bdc4d7;margin:15px 0}
+.modal-close{
+  position:absolute;right:15px;top:10px;
+  color:white;background:none;border:0;font-size:25px;
+}
+.modal-box .char-art{height:130px}
+.modal-box .char-art strong{font-size:75px}
+
+.sound{
+  position:fixed;bottom:20px;right:20px;z-index:60;
+  border:1px solid #68728d;background:#10172e;color:white;
+  padding:12px 15px;font-size:10px;
+}
+.sound.on{border-color:var(--orange);color:var(--orange)}
+
+@media(max-width:800px){
+  nav{gap:10px}
+  nav a{font-size:9px}
+  .hero-art{opacity:.3;right:-15%;width:70vw}
+  .character-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  header{height:65px}
+  .menu{display:block}
+  nav{
+    display:none;position:absolute;top:65px;left:0;right:0;
+    background:#10172e;padding:25px;flex-direction:column;
+    border-bottom:1px solid #34405c;
+  }
+  nav.open{display:flex}
+  .hero{min-height:660px;padding:100px 7%}
+  .hero-art{width:100vw;right:-40%;opacity:.25}
+  .hero-tag{right:7%}
+  .section{padding:65px 7%}
+  .hub-grid{grid-template-columns:repeat(2,1fr)}
+  .game-area{grid-template-columns:1fr}
+  .court{min-height:280px}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:150px 150px 150px}
+  .gallery-item:first-child{grid-row:auto}
+  .location{font-size:8px;padding:9px}
+  .planet-core{width:125px;height:125px}
+  .planet-map{min-height:350px}
+  .location.one{left:3%;top:15%}
+  .location.two{right:3%;top:15%}
+  .location.three{left:3%;bottom:15%}
+  .location.four{right:3%;bottom:15%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="brand">SPACE<span>JAM.</span></a>
+  <button class="menu" id="menu">☰</button>
+  <nav id="nav">
+    <a href="#hub">Explore</a>
+    <a href="#squad">The Squad</a>
+    <a href="#game">Play</a>
+    <a href="#planet">Planet B-Ball</a>
+    <a href="#gallery">Gallery</a>
+    <button class="nav-button" onclick="showModal('WELCOME TO THE JAM','Your mission starts here. Explore the universe and meet the Tune Squad.')">ENTER HQ ↗</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <div class="kicker">WARNER BROS. PRESENTS · THE 1996 CLASSIC REIMAGINED</div>
+    <h1>SPACE<span>JAM.</span></h1>
+    <p class="hero-desc">
+      The universe's greatest basketball showdown is back.
+      Explore the Tune Squad universe, discover its secrets,
+      and step onto the court.
+    </p>
+    <div class="actions">
+      <a href="#hub" class="btn primary">EXPLORE THE UNIVERSE ↗</a>
+      <a href="#game" class="btn">PLAY BASKETBALL</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="halo"></div>
+    <div class="ball"></div>
+  </div>
+  <div class="hero-tag">TUNE SQUAD TRANSMISSION // 001</div>
+</section>
+
+<section class="section hub" id="hub">
+  <div class="label">01 — THE CONTROL CENTER</div>
+  <h2 class="section-title">WELCOME TO HQ.</h2>
+  <p class="section-intro">Your access point to everything happening in the Space Jam universe. Choose your destination.</p>
+
+  <div class="hub-grid">
+    <a href="#squad" class="hub-card" data-symbol="01">
+      <span class="hub-number">01 / DATABASE</span>
+      <h3>CHARACTER FILES</h3>
+      <p>Meet the Tune Squad and explore their profiles.</p>
+    </a>
+    <a href="#game" class="hub-card" data-symbol="02">
+      <span class="hub-number">02 / ARCADE</span>
+      <h3>THE COURT</h3>
+      <p>Test your shooting skills in the arcade.</p>
+    </a>
+    <a href="#planet" class="hub-card" data-symbol="03">
+      <span class="hub-number">03 / NAVIGATION</span>
+      <h3>PLANET B-BALL</h3>
+      <p>Discover locations around the universe.</p>
+    </a>
+    <a href="#gallery" class="hub-card" data-symbol="04">
+      <span class="hub-number">04 / ARCHIVES</span>
+      <h3>THE ARCHIVES</h3>
+      <p>Explore the movie's visual universe.</p>
+    </a>
+    <button class="hub-card" onclick="showModal('MISSION CONTROL','Your mission: explore every section, score points, and find the hidden code.')" data-symbol="05">
+      <span class="hub-number">05 / MISSIONS</span>
+      <h3>MISSION CONTROL</h3>
+      <p>Get your latest assignment.</p>
+    </button>
+    <button class="hub-card" onclick="showModal('SECRET FILES','Somewhere in this website, a secret is waiting. Look carefully.')" data-symbol="06">
+      <span class="hub-number">06 / CLASSIFIED</span>
+      <h3>SECRET FILES</h3>
+      <p>Not everything is meant to be found.</p>
+    </button>
+  </div>
+</section>
+
+<section class="section characters" id="squad">
+  <div class="label">02 — PLAYER DATABASE</div>
+  <h2 class="section-title">MEET THE SQUAD.</h2>
+  <p class="section-intro">Select a player to open their character dossier.</p>
+
+  <div class="character-grid">
+    <button class="char" onclick="character('BUGS BUNNY','The Tune Squad strategist. Confident, clever, and always ready with a plan.','BB','TEAM CAPTAIN')">
+      <div class="char-art"><strong>BB</strong></div>
+      <div class="char-info"><h3>BUGS BUNNY</h3><p>TEAM CAPTAIN</p><small>PLAYER FILE 001 →</small></div>
+    </button>
+    <button class="char" onclick="character('LOLA BUNNY','A talented basketball player with confidence and incredible court awareness.','LB','ALL-STAR PLAYER')">
+      <div class="char-art"><strong>LB</strong></div>
+      <div class="char-info"><h3>LOLA BUNNY</h3><p>ALL-STAR PLAYER</p><small>PLAYER FILE 002 →</small></div>
+    </button>
+    <button class="char" onclick="character('DAFFY DUCK','Loud, ambitious, and unpredictable. Daffy never misses a chance to be in the spotlight.','DD','WILD CARD')">
+      <div class="char-art"><strong>DD</strong></div>
+      <div class="char-info"><h3>DAFFY DUCK</h3><p>WILD CARD</p><small>PLAYER FILE 003 →</small></div>
+    </button>
+    <button class="char" onclick="character('TASMANIAN DEVIL','A force of nature. Taz brings unpredictable energy to every game.','TZ','POWER PLAYER')">
+      <div class="char-art"><strong>TZ</strong></div>
+      <div class="char-info"><h3>TAZ</h3><p>POWER PLAYER</p><small>PLAYER FILE 004 →</small></div>
+    </button>
+  </div>
+  <div class="dossier" id="dossier">
+    <h3 id="dossierName"></h3>
+    <p id="dossierRole"></p>
+    <p id="dossierDescription"></p>
+    <button class="btn" onclick="document.getElementById('dossier').classList.remove('open')">CLOSE FILE ×</button>
+  </div>
+</section>
+
+<section class="section game" id="game">
+  <div class="label">03 — THE ARCADE</div>
+  <h2 class="section-title">TAKE THE SHOT.</h2>
+  <p class="section-intro">Think you've got what it takes? Take a shot and see how many baskets you can score.</p>
+
+  <div class="game-area">
+    <div class="court">
+      <div class="hoop"></div>
+      <div class="shoot-ball" id="shootBall"></div>
+    </div>
+    <div class="game-info">
+      <div class="label">TUNE SQUAD ARCADE</div>
+      <h3>FREE THROW</h3>
+      <p>You have 10 attempts. Press SHOOT to launch the ball. See how high you can score.</p>
+      <div class="score" id="score">00</div>
+      <div style="font-size:9px;color:#aab3ca">SCORE / <span id="attempts">0</span> OF 10 ATTEMPTS</div>
+      <div class="game-controls">
+        <button class="btn primary" id="shoot">SHOOT →</button>
+        <button class="btn" id="reset">RESET</button>
+      </div>
+      <div class="game-message" id="gameMessage">READY WHEN YOU ARE.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section planet" id="planet">
+  <div class="label">04 — GALACTIC NAVIGATION</div>
+  <h2 class="section-title">PLANET B-BALL.</h2>
+  <p class="section-intro">Select a location on the map to discover more about this fictional basketball universe.</p>
+
+  <div class="planet-map">
+    <div class="planet-core"></div>
+    <button class="location one" onclick="locationInfo('TUNE SQUAD HQ','The home base of the Tune Squad. All missions begin here.')">TUNE SQUAD HQ</button>
+    <button class="location two" onclick="locationInfo('THE ARENA','The legendary intergalactic basketball arena. The biggest games happen here.')">THE ARENA</button>
+    <button class="location three" onclick="locationInfo('LOONEY TERRITORY','A colorful world full of unexpected characters and surprises.')">LOONEY TERRITORY</button>
+    <button class="location four" onclick="locationInfo('SPACE STATION','Your gateway to the outer reaches of the Space Jam universe.')">SPACE STATION</button>
+  </div>
+  <div class="location-info" id="locationInfo">SELECT A LOCATION TO VIEW ITS INFORMATION.</div>
+</section>
+
+<section class="section gallery" id="gallery">
+  <div class="label">05 — VISUAL ARCHIVES</div>
+  <h2 class="section-title">FROM THE ARCHIVES.</h2>
+  <p class="section-intro">A visual collection inspired by the movie's colorful, cosmic basketball universe.</p>
+  <div class="gallery-grid">
+    <button class="gallery-item" onclick="showModal('THE BIG GAME','The ultimate showdown takes center stage.')"><span>THE BIG GAME</span><small>ARCHIVE 001</small></button>
+    <button class="gallery-item" onclick="showModal('THE COURT','Where legends are made.')"><span>THE COURT</span><small>ARCHIVE 002</small></button>
+    <button class="gallery-item" onclick="showModal('OUTER SPACE','Beyond the ordinary.')"><span>OUTER SPACE</span><small>ARCHIVE 003</small></button>
+    <button class="gallery-item" onclick="showModal('TUNE SQUAD','The team that started it all.')"><span>THE SQUAD</span><small>ARCHIVE 004</small></button>
+    <button class="gallery-item" onclick="showModal('THE JAM','The energy never stops.')"><span>THE JAM</span><small>ARCHIVE 005</small></button>
+  </div>
+</section>
+
+<section class="secrets" id="secrets">
+  <div class="label">06 — CLASSIFIED SECTION</div>
+  <h2 class="section-title">SOMETHING IS HIDING.</h2>
+  <div class="secret-box">
+    <h3>SECRET TERMINAL</h3>
+    <p>A classified Tune Squad file has been locked. Enter the access code.</p>
+    <input id="secretInput" maxlength="20" placeholder="ENTER ACCESS CODE"
+      style="background:#080d23;border:1px solid #64718e;padding:13px;color:white;width:min(260px,100%);font:11px 'Space Mono';">
+    <br>
+    <button class="btn primary" id="unlock">UNLOCK FILE ↗</button>
+    <div class="secret-result" id="secretResult"></div>
+  </div>
+</section>
+
+<section class="section" style="text-align:center;background:#11152b">
+  <div class="label">YOUR NEXT MISSION</div>
+  <h2 class="section-title">THE GAME IS ON.</h2>
+  <p class="section-intro" style="margin:20px auto">Explore. Discover. Play. Welcome to the Tune Squad universe.</p>
+  <a href="#" class="btn primary">BACK TO THE TOP ↑</a>
+</section>
+</main>
+
+<footer>
+  <strong>SPACE<span>JAM.</span></strong>
+  <span>UNOFFICIAL FAN-MADE REDESIGN · 2026</span>
+  <span>INSPIRED BY THE 1996 MOVIE</span>
+</footer>
+
+<button class="sound" id="sound">SOUND: OFF</button>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="close">×</button>
+    <div class="label">TUNE SQUAD TRANSMISSION</div>
+    <h2 id="modalTitle">WELCOME</h2>
+    <p id="modalText"></p>
+    <button class="btn primary" id="modalDone">CONTINUE EXPLORING</button>
+  </div>
+</div>
+
+<script>
+// Navigation
+const nav=document.getElementById('nav');
+document.getElementById('menu').onclick=()=>nav.classList.toggle('open');
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+
+// Modal system
+const modal=document.getElementById('modal');
+function showModal(title,message){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalText').textContent=message;
+  modal.classList.add('show');
+  document.getElementById('close').focus();
+}
+function closeModal(){modal.classList.remove('show')}
+document.getElementById('close').onclick=closeModal;
+document.getElementById('modalDone').onclick=closeModal;
+modal.onclick=e=>{if(e.target===modal)closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// Character files
+function character(name,description,initials,role){
+  document.getElementById('dossierName').textContent=name;
+  document.getElementById('dossierDescription').textContent=description;
+  document.getElementById('dossierRole').textContent='DESIGNATION: '+role+' / CODE: '+initials;
+  document.getElementById('dossier').classList.add('open');
+  document.getElementById('dossier').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// Planet map
+function locationInfo(name,description){
+  document.getElementById('locationInfo').textContent=name+' — '+description;
+}
+
+// Basketball game
+let score=0,attempts=0,playing=false;
+const ball=document.getElementById('shootBall');
+const shoot=document.getElementById('shoot');
+const message=document.getElementById('gameMessage');
+
+shoot.onclick=()=>{
+  if(playing)return;
+  if(attempts>=10){
+    message.textContent='GAME OVER. RESET TO PLAY AGAIN.';
+    return;
+  }
+  playing=true;
+  attempts++;
+  document.getElementById('attempts').textContent=attempts;
+
+  const basket=Math.random()<.55;
+  ball.style.transition='bottom .45s ease,left .45s ease';
+  ball.style.bottom='220px';
+  ball.style.left=basket?'50%':'35%';
+
+  setTimeout(()=>{
+    if(basket){
+      score+=2;
+      message.textContent='BASKET! +2 POINTS';
+    }else{
+      message.textContent='MISSED! TRY AGAIN.';
+    }
+    document.getElementById('score').textContent=String(score).padStart(2,'0');
+    ball.style.bottom='35px';
+    ball.style.left='50%';
+    setTimeout(()=>playing=false,500);
+
+    if(attempts===10){
+      setTimeout(()=>message.textContent='FINAL SCORE: '+score+' POINTS. GAME OVER!',550);
+    }
+  },500);
+};
+
+document.getElementById('reset').onclick=()=>{
+  score=0;attempts=0;playing=false;
+  document.getElementById('score').textContent='00';
+  document.getElementById('attempts').textContent='0';
+  message.textContent='READY FOR ANOTHER GAME.';
+  ball.style.transition='none';
+  ball.style.bottom='35px';
+  ball.style.left='50%';
+};
+
+// Secret terminal
+document.getElementById('unlock').onclick=()=>{
+  const code=document.getElementById('secretInput').value.trim().toUpperCase();
+  const result=document.getElementById('secretResult');
+  if(code==='JAM'){
+    result.textContent='ACCESS GRANTED — WELCOME TO THE SECRET FILE.';
+    showModal('FILE UNLOCKED','You discovered the hidden Tune Squad access code. Nice work!');
+  }else{
+    result.textContent='ACCESS DENIED — KEEP EXPLORING.';
+  }
+};
+document.getElementById('secretInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter')document.getElementById('unlock').click();
+});
+
+// Original synthesized interface sound effects
+let soundOn=false;
+let audioContext=null;
+function beep(){
+  if(!soundOn)return;
+  try{
+    audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.frequency.value=520;
+    gain.gain.setValueAtTime(.035,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.12);
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+.12);
+  }catch(e){}
+}
+document.getElementById('sound').onclick=()=>{
+  soundOn=!soundOn;
+  document.getElementById('sound').textContent='SOUND: '+(soundOn?'ON':'OFF');
+  document.getElementById('sound').classList.toggle('on',soundOn);
+  if(soundOn)beep();
+};
+document.querySelectorAll('button').forEach(button=>{
+  button.addEventListener('click',beep);
+});
+</script>
+</body>
+</html>
